@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#100d24">
+    <title>Zeus Games</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="account">
+            <div class="username" id="username">مرحباً بك</div>
+            <div class="user-id" id="userId">ID: --</div>
+        </div>
+
+        <div class="wallet">
+            <span id="balance">0</span>
+            <span class="coin">🪙</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="banner-section">
+            <div class="banner" id="banner">
+                <div class="banner-content">
+                    <h2>مرحباً بك في Zeus</h2>
+                    <p>عالم الألعاب والتحدي</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-section">
+            <h2 class="section-title">🎮 الألعاب</h2>
+
+            <div class="games-grid">
+
+                <div class="game-card">
+                    <div class="game-image hestia-image">
+                        <span>POWER OF HESTIA</span>
+                    </div>
+                    <button onclick="openGame('power_of_hestia')">
+                        العب
+                    </button>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image golden-image">
+                        <span>GOLDEN TREE</span>
+                    </div>
+                    <button onclick="openGame('golden_tree')">
+                        العب
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

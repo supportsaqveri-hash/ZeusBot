@@ -1,0 +1,168 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #29204d 0%, #100d24 45%, #080713 100%);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    padding: 15px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #241b42, #17132e);
+    border: 1px solid #92713d;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 5px 20px #0007;
+}
+
+.account {
+    text-align: right;
+}
+
+.username {
+    font-size: 17px;
+    font-weight: bold;
+    color: #f6d58a;
+}
+
+.user-id {
+    font-size: 12px;
+    color: #aaa4c2;
+    margin-top: 5px;
+}
+
+.wallet {
+    background: #0e0b20;
+    border: 1px solid #b58a43;
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: #f8d98c;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.coin {
+    margin-left: 5px;
+}
+
+.banner-section {
+    margin-top: 22px;
+}
+
+.banner {
+    height: 155px;
+    border-radius: 18px;
+    border: 1px solid #a17b43;
+    background:
+        linear-gradient(110deg, #17102c, #49306d, #17102c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 25px #0008;
+    overflow: hidden;
+}
+
+.banner-content h2 {
+    color: #f8d98c;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.banner-content p {
+    color: #e0d5f3;
+    font-size: 14px;
+}
+
+.games-section {
+    margin-top: 28px;
+}
+
+.section-title {
+    font-size: 21px;
+    color: #f6d58a;
+    margin-bottom: 18px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.game-card {
+    background: linear-gradient(160deg, #292044, #151126);
+    border: 1px solid #80643b;
+    border-radius: 16px;
+    padding: 9px;
+    box-shadow: 0 6px 18px #0007;
+    min-width: 0;
+}
+
+.game-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffe3a4;
+    border: 1px solid #b18a4e;
+}
+
+.hestia-image {
+    background:
+        radial-gradient(circle, #69472d, #29203d 65%, #110e20);
+}
+
+.golden-image {
+    background:
+        radial-gradient(circle, #80602b, #38264a 65%, #110e20);
+}
+
+.game-card button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f5d58b, #a8752d);
+    color: #21152a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-card button:active {
+    transform: scale(0.97);
+}
+
+.hestia-image {
+    background-image: url("/static/games/power_of_hestia/power_of_hestia.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.golden-image {
+    background-image: url("/static/games/golden_tree/golden_tree.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="POWER OF HYSTIA - تجربة لعبة بكرات خيالية بطابع صيني">
+    <title>POWER OF HYSTIA</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+</head>
+<body>
+    <main class="game-container" id="hystia-app">
+        <div class="rotate-overlay" role="status">
+            <div class="rotate-text">الرجاء إعادة الهاتف للوضع العمودي للعب</div>
+        </div>
+
+        <!-- تبقى اللعبة مخفية حتى يضغط اللاعب START وتنتهي حركة البوابة بالكامل. -->
+        <section class="game-scene" id="game-scene" data-speed="slow" aria-hidden="true">
+            <div class="bottom-bar">
+                <div class="bet-section">
+                    <div class="bet-controls" aria-label="تحديد قيمة الرهان">
+                        <button id="btn-plus" type="button" aria-label="زيادة الرهان">+</button>
+                        <span class="value" id="bet-value">300</span>
+                        <button id="btn-minus" type="button" aria-label="خفض الرهان">-</button>
+                    </div>
+                </div>
+                <div class="balance-section">
+                    <span class="value" id="balance-value">0</span>
+                </div>
+            </div>
+
+            <div class="game-logo" aria-hidden="true">
+                <div class="crown">👑</div>
+                <div class="logo-text">POWER OF<br>HYSTIA</div>
+            </div>
+
+            <div class="bonus-section">
+                <div class="bonus-btn" id="bonus-btn" role="button" tabindex="0" aria-label="اللعبة الإضافية">
+                    <span class="bonus-text">اللعبة الإضافية<br>تفعيل</span>
+                </div>
+                <div class="win-screen" id="win-screen" aria-live="polite"></div>
+            </div>
+
+            <button id="spin-btn" class="spin-area" type="button" aria-label="تدوير البكرات"></button>
+            <button id="speed-btn" class="speed-area" type="button" aria-label="سرعة البكرات: بطيء" aria-pressed="false">
+                <span class="speed-symbol" aria-hidden="true">»</span>
+                <span id="speed-label">بطيء</span>
+            </button>
+
+            <img data-asset="main.png" alt="واجهة لعبة هستيا" class="main-img" draggable="false">
+            <div class="slot-grid" id="slot-grid" aria-label="بكرات اللعبة"></div>
+            <div id="bonus-progress" class="bonus-progress" aria-live="polite" hidden></div>
+            <div id="win-popup" class="win-popup" aria-live="polite"></div>
+
+            <div id="bonus-buy-modal" class="bonus-modal" role="dialog" aria-modal="true" aria-labelledby="bonus-buy-title" hidden>
+                <div class="bonus-modal-card" dir="rtl">
+                    <div class="bonus-modal-emblem" aria-hidden="true">✦</div>
+                    <h2 id="bonus-buy-title">شراء اللعبة الإضافية</h2>
+                    <p class="bonus-modal-description">سعر 15 لفة مجانية</p>
+                    <div class="bonus-price-line"><span id="bonus-buy-price">30,000</span><span>عملة</span></div>
+                    <p id="bonus-buy-status" class="bonus-modal-status" aria-live="polite">سيتم خصم السعر وتفعيل 15 لفة مجانية.</p>
+                    <div class="bonus-modal-actions">
+                        <button id="bonus-buy-confirm" class="bonus-confirm" type="button" aria-label="تأكيد الشراء">✓</button>
+                        <button id="bonus-buy-cancel" class="bonus-cancel" type="button" aria-label="إلغاء الشراء">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bonus-intro" class="bonus-modal bonus-intro-modal" role="dialog" aria-modal="true" aria-labelledby="bonus-intro-title" tabindex="0" hidden>
+                <div class="bonus-modal-card" dir="rtl">
+                    <div class="bonus-modal-emblem bonus-emblem-large" aria-hidden="true">✧</div>
+                    <h2 id="bonus-intro-title">مبروك! ربحت 15 لفة مجانية</h2>
+                    <p id="bonus-intro-text" class="bonus-modal-description">ظهرت 4 صور هستيا وفتحت لك جولة البونص.</p>
+                    <p id="bonus-intro-hint" class="bonus-modal-status">انقر على أي مكان بالشاشة لبدء اللعب</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة التحميل: لا يبدأ الباب أو الصوت إلا بعد ضغط زر START. -->
+        <section id="loading-screen" class="loading-screen" aria-label="تحميل اللعبة">
+            <div class="loading-content">
+                <div class="loading-art-wrap">
+                    <img class="loading-art" data-asset="loading-hystia.png" alt="مشهد هستيا الصيني الخيالي" draggable="false">
+                    <div id="loading-fill" class="loading-progress-fill" role="progressbar" aria-label="تقدم تحميل اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+                <div class="loading-caption">
+                    <strong>POWER OF HYSTIA</strong>
+                    <span id="loading-status">جاري تجهيز عالم هستيا...</span>
+                </div>
+                <div id="loading-number" class="loading-percent" aria-live="polite">0%</div>
+                <button id="start-button" class="start-button" type="button" disabled hidden>
+                    <span class="start-button-main">START</span>
+                    <span class="start-button-sub">ابدأ المغامرة</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- البوابة تظهر بعد الضغط على START، واللعبة تبقى مخفية خلف طبقة الانتقال. -->
+        <div id="door-transition" class="door-transition" aria-hidden="true" hidden>
+            <div class="door-glow" aria-hidden="true"></div>
+            <div class="door-gate" aria-hidden="true">
+                <img id="door-left" class="door-panel door-panel-left" data-asset="portal-left.png" alt="" draggable="false">
+                <img id="door-right" class="door-panel door-panel-right" data-asset="portal-right.png" alt="" draggable="false">
+            </div>
+        </div>
+
+        <button id="music-toggle-game" class="music-toggle-game" type="button" aria-label="إيقاف الموسيقى الصينية" title="إيقاف الموسيقى" hidden>♫</button>
+        <audio id="hystia-music" data-audio-asset="chinese-ancient-theme.mp3" loop preload="none"></audio>
+    </main>
+
+    <script src="config.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>
